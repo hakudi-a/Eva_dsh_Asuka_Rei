@@ -1,0 +1,38 @@
+NOTICE
+======
+
+Eva DSH: Asuka & Rei (package `dsh-theme-asuka`)
+Copyright (c) 2026 hakudi-a
+
+Unofficial fan project
+----------------------
+
+This is an unofficial, non-commercial fan-made theme. It is not affiliated
+with, sponsored by, or endorsed by khara inc., the Evangelion rights holders,
+or DeepSeek.
+
+"Neon Genesis Evangelion", "Rebuild of Evangelion", the characters Asuka
+Shikinami Langley and Rei Ayanami, EVA-02, EVA-00, NERV and related names,
+marks and designs belong to their respective rights holders. Nothing in this
+repository transfers or licenses those rights.
+
+Image assets
+------------
+
+The four PNG illustrations in `assets/` were generated for this project with
+an image-generation model (ImageGen) and are distributed here as part of this
+fan work. If you redistribute this package or a derivative of it, keep this
+NOTICE file and do not present the artwork as official material.
+
+Code
+----
+
+Everything else — `index.js`, `client.js`, `cordis.patch.yml`, locale files,
+icon and documentation — is licensed under the MIT License; see LICENSE.
+
+No warranty
+-----------
+
+The theme overrides CSS custom properties of the DeepSeek Harness Web UI and
+will break visually if those token names change in a future DSH release. It is
+provided as is, without warranty of any kind.

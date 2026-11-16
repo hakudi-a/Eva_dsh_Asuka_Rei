@@ -1,0 +1,61 @@
+{
+  "name": "dsh-theme-asuka",
+  "version": "1.0.0",
+  "description": "Asuka and Rei themes for the DeepSeek Harness Web UI: graphite and red (EVA-02) in dark mode, porcelain blue (EVA-00) in light mode, with line-art figures at the chat edge.",
+  "type": "module",
+  "license": "MIT",
+  "author": "hakudi-a",
+  "homepage": "https://github.com/hakudi-a/Eva_dsh_Asuka_Rei#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hakudi-a/Eva_dsh_Asuka_Rei.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hakudi-a/Eva_dsh_Asuka_Rei/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "deepseek-harness",
+    "theme",
+    "dark-theme",
+    "light-theme",
+    "evangelion",
+    "asuka",
+    "rei"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./assets/asuka-linework-a4b42298.png": "./assets/asuka-linework.png",
+    "./assets/rei-linework-78183ab7.png": "./assets/rei-linework.png",
+    "./assets/asuka-full-figure-c68af75b.png": "./assets/asuka-full-figure.png",
+    "./assets/rei-full-figure-61e2890d.png": "./assets/rei-full-figure.png",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "assets",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "docs",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-client-ui-theme"]
+    }
+  }
+}
