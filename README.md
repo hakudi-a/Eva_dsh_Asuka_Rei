@@ -9,6 +9,16 @@ The palette is switched by the normal DSH appearance setting: **Settings → Gen
 
 This is an unofficial fan work. See [NOTICE](NOTICE) — not affiliated with khara or DeepSeek.
 
+## Screenshots
+
+Dark appearance — Asuka, EVA-02:
+
+![Dark appearance: graphite and red, Asuka standing at the left edge of a new session](assets/screenshot-dark.png)
+
+Light appearance — Rei, EVA-00:
+
+![Light appearance: porcelain and blue, Rei standing at the left edge of a new session](assets/screenshot-light.png)
+
 ## Install
 
 Requires DeepSeek Harness **0.2.2-rc.1 or newer** (the package declares `engines.dsh = ">=0.2.2-rc.1 <0.3.0-0"`).
@@ -35,9 +45,9 @@ dsh plugin --profile desktop remove dsh-theme-asuka
 
 | | |
 |---|---|
-| Tested on | DeepSeek Harness Desktop 0.2.2-rc.3, macOS |
+| Tested on | DeepSeek Harness Desktop 0.2.2-rc.3 on macOS and Windows |
 | Declared | `>=0.2.2-rc.1 <0.3.0-0` |
-| Windows | **not verified** — the palette and the illustrations are plain CSS/PNG, but nobody has checked the layout on Windows yet |
+| Windows | checked visually on DSH Desktop — the screenshots above were taken on Windows; no separate layout audit |
 | DSH Web | expected to work the same way; not separately verified |
 
 The theme overrides CSS custom properties (`--dsw-alias-*`, `--dsw-specific-*`) through the client theme API. A future DSH release that renames those tokens will drop the affected colours until the theme is updated.
