@@ -58,6 +58,9 @@ window.__ModuleLoader__.load({
       '--dsw-alias-border-l3': '#594951',
       '--dsw-alias-border-l4': '#715963',
       '--dsw-alias-border-selected': red,
+      '--dsw-alias-appearance-selected-fill': redTint,
+      '--dsw-alias-appearance-selected-border': red,
+      '--dsw-focus-ring-color': red,
       '--dsw-alias-brand-primary': red,
       '--dsw-alias-brand-primary-invert': red,
       '--dsw-alias-brand-primary-new-colorprimary-new-color': red,
@@ -134,6 +137,9 @@ window.__ModuleLoader__.load({
       '--dsw-alias-border-l3': '#B3C4D8',
       '--dsw-alias-border-l4': '#92A9C2',
       '--dsw-alias-border-selected': '#597FA9',
+      '--dsw-alias-appearance-selected-fill': blueTint,
+      '--dsw-alias-appearance-selected-border': blue,
+      '--dsw-focus-ring-color': blue,
       '--dsw-alias-brand-primary': blue,
       '--dsw-alias-brand-primary-invert': blue,
       '--dsw-alias-brand-primary-new-colorprimary-new-color': blue,
@@ -178,9 +184,9 @@ window.__ModuleLoader__.load({
       Object.entries(asuka).map(([name, dark]) => [name, { light: rei[name], dark }]),
     )
 
-    // DSH 0.2.2 uses CSS modules. Match local class names without the build hash.
+    // DSH 0.3 uses CSS modules. Scope decoration to the main conversation.
     const styles = `
-      body div[data-phase][class$="_root"]:has([class$="_composerSeat"]) {
+      body div[data-phase][class$="_root"]:has([data-composer-seat]) {
         --dsh-eva-art-wash: color-mix(
           in srgb, var(--dsw-alias-bg-base) var(--dsh-eva-portrait-cover), transparent
         );
@@ -192,7 +198,7 @@ window.__ModuleLoader__.load({
         background-repeat: no-repeat;
       }
 
-      body div:is([data-phase="blank"], [data-phase="hero"])[class$="_root"]:has([class$="_composerSeat"]) {
+      body div:is([data-phase="blank"], [data-phase="hero"])[class$="_root"]:has([data-composer-seat]) {
         --dsh-eva-figure-space: min(24%, 244px);
         --dsh-eva-art-wash: color-mix(
           in srgb, var(--dsw-alias-bg-base) var(--dsh-eva-figure-cover), transparent
@@ -235,11 +241,11 @@ window.__ModuleLoader__.load({
         }
       }
 
-      body [class$="_composerSeat"] button[class$="_primary"] {
+      body [data-composer-seat] button[class$="_primary"] {
         color: var(--dsh-eva-send-icon);
       }
 
-      body[data-ds-dark-theme] [class$="_composerSeat"] button[class$="_primary"]:disabled:not([data-sending]) {
+      body[data-ds-dark-theme] [data-composer-seat] button[class$="_primary"]:disabled:not([data-sending]) {
         opacity: 0.68;
       }
     `

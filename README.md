@@ -1,74 +1,28 @@
-# Eva DSH: Asuka & Rei
+# Evangelion для DeepSeek Harness Desktop
 
-Two Evangelion palettes for the DeepSeek Harness Web UI, one plugin.
+**Тёмная · Аска Шикинами, EVA-02.** Графитовый фон `#19191D`, тёплый светлый текст и контур Аски в области чата. Кнопка «Новая сессия» красная `#B42943`, отправка сообщения зелёная `#A8CB6B`. Оранжевый выделяет предупреждения и ход работы.
 
-- **Dark appearance: Asuka Shikinami, EVA-02.** Graphite `#19191D` background, warm ivory text, a red `#B42943` new-session button, a green `#A8CB6B` send button, orange for warnings and work in progress. Asuka's line-art portrait sits at the chat edge.
-- **Light appearance: Rei Ayanami, EVA-00.** Porcelain `#F7F9FC` background, cold blue buttons and panels, muted burgundy for errors. Rei's line-art portrait takes the same place.
+**Светлая · Рей Аянами, EVA-00.** Фарфоровый фон `#F7F9FC`, холодный голубой для кнопок и панелей, приглушённый бордовый для ошибок и отдельных акцентов. В чате появляется контур Рей.
 
-The palette is switched by the normal DSH appearance setting in Settings → General → Appearance. Dark enables Asuka, Light enables Rei, System follows the operating system. In a new session the character stands full-length at the left edge of the chat. Once the conversation starts, a quieter portrait appears in the bottom-right corner.
+Выбор находится в **Настройки → Общие → Внешний вид**. Режим **Система** выбирает палитру по оформлению macOS. В новой сессии героиня в полный рост стоит у левой грани чата. В переписке её приглушённый портрет появляется в нижнем правом углу.
 
-This is an unofficial fan work, not affiliated with khara or DeepSeek. Details are in [NOTICE](NOTICE).
+В `client.js` заданы цвета и их роли. Пакет использует `ctx.theme.overrideTokens` и рассчитан на DeepSeek Harness Desktop 0.3.0-rc.4.
 
-## Screenshots
+## Совместимость и установка
 
-Dark appearance, Asuka, EVA-02:
+Версия темы 1.1.0. Поддерживаемая ветка DSH задаётся диапазоном `>=0.3.0-rc.4 <0.4.0-0`. Проверяемая версия — 0.3.0-rc.4. Для установки используйте команду из Desktop, полностью завершив приложение.
 
-![Dark appearance: graphite and red, Asuka standing at the left edge of a new session](assets/screenshot-dark.png)
-
-Light appearance, Rei, EVA-00:
-
-![Light appearance: porcelain and blue, Rei standing at the left edge of a new session](assets/screenshot-light.png)
-
-## Install
-
-Requires DSH 0.2.2-rc.1 or newer. The package declares `engines.dsh = ">=0.2.2-rc.1 <0.3.0-0"`.
-
-```sh
-# DSH Desktop uses the `desktop` profile
-dsh plugin --profile desktop add github:hakudi-a/Eva_dsh_Asuka_Rei
-
-# a plain `dsh web` install uses the `web` profile
-dsh plugin --profile web add github:hakudi-a/Eva_dsh_Asuka_Rei
+```powershell
+dsh plugin --profile desktop add "./dsh-theme-asuka-1.1.0.tgz" --ignore-scripts
 ```
 
-Restart the application. In DSH Desktop, quit from the tray, because closing the window keeps the host running. Then pick an appearance mode in Settings → General → Appearance.
+После установки запустите Desktop. Эта же команда обновляет уже установленный пакет с именем `dsh-theme-asuka`. Инструкция по переносу в Windows находится в `README.ru.md`.
 
-The package ships prebuilt JavaScript, so it needs no build step and no install scripts.
+## Фоновые рисунки
 
-## Uninstall
+PNG с прозрачностью созданы встроенным ImageGen.
 
-```sh
-dsh plugin --profile desktop remove dsh-theme-asuka
-```
-
-## Compatibility
-
-| | |
-|---|---|
-| Tested on | DSH Desktop 0.2.2-rc.3 on macOS and Windows |
-| Declared | `>=0.2.2-rc.1 <0.3.0-0` |
-| Windows | checked visually on DSH Desktop; the screenshots above were taken on Windows, with no separate layout audit |
-| Web | expected to work the same way in `dsh web`, not separately verified |
-
-The theme overrides CSS custom properties (`--dsw-alias-*`, `--dsw-specific-*`) through the client theme API. A future DSH release that renames those tokens will drop the affected colours until the theme is updated.
-
-## How it works
-
-- `index.js` is a Host-side no-op bundle entry. It exists so the package has a `dsh.bundle` manifest.
-- `cordis.patch.yml` inserts the single plugin row `dsh-theme-asuka`.
-- `client.js` registers the palette with `ctx.theme.overrideTokens('dsh-theme-asuka', tokens)` and switches between the Asuka and Rei token sets when the resolved appearance changes.
-- Illustrations are served by the Host from `/plugins/dsh-theme-asuka/assets/<hash>.png`. The hashed names in `exports` are the cache-busting aliases that `client.js` refers to.
-
-## Limitations
-
-- Colours and two illustrations only. The layout, spacing and typography of DSH stay untouched.
-- The figures are decorative overlays. They do not react to the conversation or to the window size beyond the CSS rules in `client.js`.
-- Token names are tied to the DSH release named above.
-
-## Assets and attribution
-
-The four PNG illustrations were generated for this project with an image-generation model. Character names and designs belong to their rights holders, and this repository does not license them. Redistribution must keep [NOTICE](NOTICE). The generation briefs are recorded in [docs/ART-PROMPTS.md](docs/ART-PROMPTS.md).
-
-## License
-
-Code and documentation: [MIT](LICENSE). Artwork and third-party names: see [NOTICE](NOTICE).
+- `assets/asuka-full-figure.png`. Create a new full-length transparent PNG contour drawing of Asuka Shikinami Langley from Rebuild of Evangelion for the left edge of a graphite desktop app. Input image 1 is the user's exact body-pose reference only. Horizontally mirror that pose so the supporting wall would be at IMAGE LEFT. Carefully reproduce its distinctive leaning silhouette: upper back and far shoulder reclined left as if in contact with an invisible vertical wall; three-quarter side view with the torso and knees opening into IMAGE RIGHT; arms folded low across the waist with one hand tucked under the other arm; one weight-bearing leg extending almost straight to the floor, and the other knee distinctly bent outward toward IMAGE RIGHT, with its lower leg angling back toward IMAGE LEFT, raised boot resting against the imaginary wall. This bent knee and slope of the two lower legs are critical. Extend the reference's cropped pose to show all of both boots and the top of the hair. Keep the recognizable angled bangs, long hair, and two A10 pilot clips. Dress her in her canonical Rebuild EVA-02 high-collared, fully covering pilot plugsuit with armored wrist and boot panels and restrained technical seam lines. Turn the head gently out toward the viewer, maintaining the side-on attitude of the reference, with eyes looking toward the viewer. Neutral silver-gray contour strokes only, crisp economical cel-anime line art. Truly transparent space both between every contour line and around the complete figure; no white or colored fills, no shading, no wall line, no floor, no characters or objects besides her, no lettering. Narrow vertical composition, figure close to the left edge but complete, modest padding, grounded foot near the bottom.
+- `assets/rei-full-figure.png`. New full-body transparent monochrome contour illustration of Rei Ayanami from Neon Genesis Evangelion for the left edge of a light desktop chat interface. Input image 1 is the exact pose and costume reference. Match the three-quarter frontal turn, slight head tilt toward her raised gloved hand, fingers lightly touching the temple beside her pilot clip, other arm relaxed down beside her thigh, and calm direct gaze toward viewer. Keep the recognizable short bob, bangs, two pilot clips and the EVA-00 high-collared white plugsuit design, indicated with sparse outlines. Mirror the pose so the lifted elbow extends toward IMAGE LEFT while the body occupies space to its right, to fit the left edge of the screen. Extend the cropped reference below the thighs into a natural close-footed standing pose with one leg bearing weight and the other foot slightly forward; show both boots completely, no crop at the top either. Neutral graphite-gray contour strokes only, crisp and economical, with true transparent alpha inside all contours and everywhere around the figure, including the inside of the face, suit and hair. No area fills, no colors, no shading, no background, frame, lettering, or logos. Vertical narrow composition with modest padding.
+- `assets/asuka-linework.png`. Create a transparent PNG background illustration for a desktop chat app, portrait orientation. Asuka Shikinami Langley from Rebuild of Evangelion, recognizable long hair, angled bangs, twin A10 hair clips and high-collared EVA-02 plugsuit with recognizable collar and shoulder seam details. Waist-up three-quarter view facing gently left, confident determined expression. Clean expressive original manga contour drawing, delicate pale-gray strokes with a few medium-weight outer outlines. Entire drawing consists only of neutral grayscale linework. Fully transparent negative space both outside and between all contour lines, including face, hair, clothes and eyes. No opaque fills, no tone blocks, no shading, no colored pixels, no background, no type, no logos. Keep the complete head and shoulders within the canvas with a little margin. This will appear as a subtle watermark over a charcoal interface.
+- `assets/rei-linework.png`. A transparent PNG background illustration for a light porcelain desktop chat interface, portrait orientation. Draw Rei Ayanami from Rebuild of Evangelion, recognizable short blunt bob with irregular bangs, quiet expression, EVA-00 white plugsuit with high collar and restrained geometric shoulder seams. Waist-up three-quarter view facing gently left. Clean expressive original manga contour drawing in neutral medium charcoal gray strokes, with a few medium-weight outer outlines. Entire drawing consists only of grayscale linework, with fully transparent negative space outside and between all contour lines, including the face, hair, clothing and eyes. No opaque fills, no tone blocks, no shading, no colored pixels, no background, no text, no logos. Keep the complete head and shoulders inside the canvas with a little margin. This will appear as a subtle watermark over a pale blue-white canvas.

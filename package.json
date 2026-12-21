@@ -1,6 +1,6 @@
 {
   "name": "dsh-theme-asuka",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Asuka and Rei themes for the DeepSeek Harness Web UI: graphite and red (EVA-02) in dark mode, porcelain blue (EVA-00) in light mode, with line-art figures at the chat edge.",
   "type": "module",
   "license": "MIT",
@@ -26,7 +26,7 @@
     "rei"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "exports": {
     ".": "./index.js",
@@ -42,12 +42,13 @@
   "files": [
     "index.js",
     "client.js",
-    "assets",
+    "assets/*.png",
     "cordis.patch.yml",
     "locale",
     "icon.svg",
     "docs",
-    "NOTICE"
+    "NOTICE",
+    "README.ru.md"
   ],
   "dsh": {
     "bundle": {
@@ -55,7 +56,9 @@
     },
     "client": {
       "platform": "web",
-      "inject": ["@deepseek-ai/dsh-client-ui-theme"]
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
     }
   }
 }
