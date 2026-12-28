@@ -184,7 +184,7 @@ window.__ModuleLoader__.load({
       Object.entries(asuka).map(([name, dark]) => [name, { light: rei[name], dark }]),
     )
 
-    // DSH 0.3 uses CSS modules. Scope decoration to the main conversation.
+    // DSH 0.4 uses CSS modules. Scope decoration to the main conversation.
     const styles = `
       body div[data-phase][class$="_root"]:has([data-composer-seat]) {
         --dsh-eva-art-wash: color-mix(
