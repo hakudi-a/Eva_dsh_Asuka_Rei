@@ -14,6 +14,18 @@ Choose the theme in **Settings → General → Appearance**. "Dark" enables Asuk
 
 `client.js` defines the palettes and their roles. The package applies them through `ctx.theme.overrideTokens`.
 
+## Screenshots
+
+New-session screen with the theme artwork. Workspace and project names, session titles, balances and the promotional line are pixelated for privacy.
+
+### Dark · Asuka, EVA-02
+
+![Dark theme: Asuka and the EVA-02 blueprint on the new-session screen](assets/screenshot-dark.png)
+
+### Light · Rei, EVA-00
+
+![Light theme: Rei and the EVA-00 blueprint on the new-session screen](assets/screenshot-light.png)
+
 ## Windows
 
 1. Install DeepSeek Harness Desktop and launch it at least once.

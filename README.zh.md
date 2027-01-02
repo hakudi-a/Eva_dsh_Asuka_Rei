@@ -14,6 +14,18 @@
 
 `client.js` 定义了各套配色及其用途，软件包通过 `ctx.theme.overrideTokens` 应用它们。
 
+## 屏幕截图
+
+新会话界面与主题插画。工作区与项目名称、会话标题、余额及优惠信息已做马赛克处理。
+
+### 深色 · 明日香（EVA-02）
+
+![深色主题：新会话界面上的明日香与 EVA-02 图纸](assets/screenshot-dark.png)
+
+### 浅色 · 绫波丽（EVA-00）
+
+![浅色主题：新会话界面上的绫波丽与 EVA-00 图纸](assets/screenshot-light.png)
+
 ## Windows
 
 1. 安装 DeepSeek Harness Desktop 并至少启动一次。
