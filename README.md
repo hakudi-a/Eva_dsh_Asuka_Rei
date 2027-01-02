@@ -1,28 +1,65 @@
-# Evangelion для DeepSeek Harness Desktop
+# Evangelion Theme for DeepSeek Harness Desktop
 
-**Тёмная · Аска Шикинами, EVA-02.** Графитовый фон `#19191D`, тёплый светлый текст и контур Аски в области чата. Кнопка «Новая сессия» красная `#B42943`, отправка сообщения зелёная `#A8CB6B`. Оранжевый выделяет предупреждения и ход работы.
+[English](README.md) · [Русский](README.ru.md) · [中文](README.zh.md)
 
-**Светлая · Рей Аянами, EVA-00.** Фарфоровый фон `#F7F9FC`, холодный голубой для кнопок и панелей, приглушённый бордовый для ошибок и отдельных акцентов. В чате появляется контур Рей.
+**Version 1.3.2** is built for DeepSeek Harness Desktop 0.4.0-rc.2. The manifest also keeps the compatibility range for the 0.3 branch starting at 0.3.0-rc.4: `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`.
 
-Выбор находится в **Настройки → Общие → Внешний вид**. Режим **Система** выбирает палитру по оформлению macOS. В новой сессии героиня в полный рост стоит у левой грани чата. В переписке её приглушённый портрет появляется в нижнем правом углу.
+**Dark mode · Asuka Shikinami, EVA-02.** Graphite background `#19191D`, warm light text, a red New Session button `#B42943` and a green send button `#A8CB6B`. Orange highlights warnings and work in progress. Asuka's line-art contour sits at the edge of the chat.
 
-В `client.js` заданы цвета и их роли. Пакет использует `ctx.theme.overrideTokens` и рассчитан на DeepSeek Harness Desktop 0.4.0-rc.1.
+**Light mode · Rei Ayanami, EVA-00.** Porcelain background `#F7F9FC`, cool blue for buttons and panels `#3A6390`, and muted burgundy for errors and selected accents. Rei's contour appears in the chat.
 
-## Совместимость и установка
+On the new-session screen the heroine stands on the left, while to the right behind the input field a drafting grid and two EVA views down to the knee are visible. The blueprint layers are drawn from sheets by ALHMAZ-ART (see `NOTICE`). The contours of the heroines and the EVAs use the New Session button color of each palette. In a conversation, a muted portrait of the heroine appears in the lower-right corner.
 
-Версия темы 1.2.0. Поддерживаемая ветка DSH задаётся диапазоном `>=0.4.0-rc.1 <0.5.0-0`. Проверяемая версия — 0.4.0-rc.1. Для установки используйте команду из Desktop, полностью завершив приложение.
+Choose the theme in **Settings → General → Appearance**. "Dark" enables Asuka, "Light" enables Rei, and "System" follows the OS appearance.
+
+`client.js` defines the palettes and their roles. The package applies them through `ctx.theme.overrideTokens`.
+
+## Windows
+
+1. Install DeepSeek Harness Desktop and launch it at least once.
+2. Register the CLI through "Manage dsh Command…". Quit the app completely from the menu or the tray icon.
+3. Unpack the ZIP and open a new PowerShell window in the folder that contains `dsh-theme-asuka-1.3.2.tgz`.
+4. Check the CLI version and install the package.
 
 ```powershell
-dsh plugin --profile desktop add "./dsh-theme-asuka-1.2.0.tgz" --ignore-scripts
+dsh --version
+dsh plugin --profile desktop add "./dsh-theme-asuka-1.3.2.tgz" --ignore-scripts
 ```
 
-После установки запустите Desktop. Эта же команда обновляет уже установленный пакет с именем `dsh-theme-asuka`. Инструкция по переносу в Windows находится в `README.ru.md`.
+Use the CLI that ships with Desktop. If several installations exist, `Get-Command dsh -All` lists their paths.
 
-## Фоновые рисунки
+## macOS
 
-PNG с прозрачностью созданы встроенным ImageGen.
+1. Launch DeepSeek Harness at least once, then quit it completely through the app menu or ⌘Q.
+2. Unpack the ZIP and open Terminal in the folder that contains `dsh-theme-asuka-1.3.2.tgz`.
+3. For the app in the Applications folder, run the commands below. If the app is stored elsewhere, substitute its actual path.
 
-- `assets/asuka-full-figure.png`. Create a new full-length transparent PNG contour drawing of Asuka Shikinami Langley from Rebuild of Evangelion for the left edge of a graphite desktop app. Input image 1 is the user's exact body-pose reference only. Horizontally mirror that pose so the supporting wall would be at IMAGE LEFT. Carefully reproduce its distinctive leaning silhouette: upper back and far shoulder reclined left as if in contact with an invisible vertical wall; three-quarter side view with the torso and knees opening into IMAGE RIGHT; arms folded low across the waist with one hand tucked under the other arm; one weight-bearing leg extending almost straight to the floor, and the other knee distinctly bent outward toward IMAGE RIGHT, with its lower leg angling back toward IMAGE LEFT, raised boot resting against the imaginary wall. This bent knee and slope of the two lower legs are critical. Extend the reference's cropped pose to show all of both boots and the top of the hair. Keep the recognizable angled bangs, long hair, and two A10 pilot clips. Dress her in her canonical Rebuild EVA-02 high-collared, fully covering pilot plugsuit with armored wrist and boot panels and restrained technical seam lines. Turn the head gently out toward the viewer, maintaining the side-on attitude of the reference, with eyes looking toward the viewer. Neutral silver-gray contour strokes only, crisp economical cel-anime line art. Truly transparent space both between every contour line and around the complete figure; no white or colored fills, no shading, no wall line, no floor, no characters or objects besides her, no lettering. Narrow vertical composition, figure close to the left edge but complete, modest padding, grounded foot near the bottom.
-- `assets/rei-full-figure.png`. New full-body transparent monochrome contour illustration of Rei Ayanami from Neon Genesis Evangelion for the left edge of a light desktop chat interface. Input image 1 is the exact pose and costume reference. Match the three-quarter frontal turn, slight head tilt toward her raised gloved hand, fingers lightly touching the temple beside her pilot clip, other arm relaxed down beside her thigh, and calm direct gaze toward viewer. Keep the recognizable short bob, bangs, two pilot clips and the EVA-00 high-collared white plugsuit design, indicated with sparse outlines. Mirror the pose so the lifted elbow extends toward IMAGE LEFT while the body occupies space to its right, to fit the left edge of the screen. Extend the cropped reference below the thighs into a natural close-footed standing pose with one leg bearing weight and the other foot slightly forward; show both boots completely, no crop at the top either. Neutral graphite-gray contour strokes only, crisp and economical, with true transparent alpha inside all contours and everywhere around the figure, including the inside of the face, suit and hair. No area fills, no colors, no shading, no background, frame, lettering, or logos. Vertical narrow composition with modest padding.
-- `assets/asuka-linework.png`. Create a transparent PNG background illustration for a desktop chat app, portrait orientation. Asuka Shikinami Langley from Rebuild of Evangelion, recognizable long hair, angled bangs, twin A10 hair clips and high-collared EVA-02 plugsuit with recognizable collar and shoulder seam details. Waist-up three-quarter view facing gently left, confident determined expression. Clean expressive original manga contour drawing, delicate pale-gray strokes with a few medium-weight outer outlines. Entire drawing consists only of neutral grayscale linework. Fully transparent negative space both outside and between all contour lines, including face, hair, clothes and eyes. No opaque fills, no tone blocks, no shading, no colored pixels, no background, no type, no logos. Keep the complete head and shoulders within the canvas with a little margin. This will appear as a subtle watermark over a charcoal interface.
-- `assets/rei-linework.png`. A transparent PNG background illustration for a light porcelain desktop chat interface, portrait orientation. Draw Rei Ayanami from Rebuild of Evangelion, recognizable short blunt bob with irregular bangs, quiet expression, EVA-00 white plugsuit with high collar and restrained geometric shoulder seams. Waist-up three-quarter view facing gently left. Clean expressive original manga contour drawing in neutral medium charcoal gray strokes, with a few medium-weight outer outlines. Entire drawing consists only of grayscale linework, with fully transparent negative space outside and between all contour lines, including the face, hair, clothing and eyes. No opaque fills, no tone blocks, no shading, no colored pixels, no background, no text, no logos. Keep the complete head and shoulders inside the canvas with a little margin. This will appear as a subtle watermark over a pale blue-white canvas.
+```sh
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" --version
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add "./dsh-theme-asuka-1.3.2.tgz" --ignore-scripts
+```
+
+## Choosing a theme and uninstalling
+
+The install command also updates a previously installed `dsh-theme-asuka` package. Start Desktop and open **Settings → General → Appearance**. "Dark" enables Asuka, "Light" enables Rei, "System" follows the OS appearance.
+
+To uninstall, quit Desktop completely, run `dsh plugin --profile desktop remove dsh-theme-asuka` with the same CLI, and start the app again.
+
+## Background artwork
+
+The illustrations have a transparent background and were produced with the built-in ImageGen; the EVA blueprint layers adapt sheets by ALHMAZ-ART (see `NOTICE`). The generation briefs are collected in `docs/ART-PROMPTS.md`.
+
+| Asset | Where it appears | Description |
+| --- | --- | --- |
+| `assets/asuka-full-figure.svg` | New-session screen, dark | Full-length Asuka in a mirrored pose from the user's reference; the contour uses the muted red `#B42943`, the same as the EVA-02 blueprint and the New Session button |
+| `assets/rei-full-figure.svg` | New-session screen, light | Full-length Rei with her raised hand at her temple; the graphite-gray contour is colored `#3A6390`, the New Session button color of the light palette |
+| `assets/eva-02-blueprint.svg` | Behind the input field, dark | EVA-02 blueprint views on the drafting grid |
+| `assets/eva-00-blueprint.svg` | Behind the input field, light | EVA-00 blueprint views on the drafting grid |
+| `assets/asuka-linework.png` | Chat, dark | Pale-gray line-art portrait watermark in the lower-right corner |
+| `assets/rei-linework.png` | Chat, light | Charcoal-gray line-art portrait watermark in the lower-right corner |
+
+## Documentation and license
+
+DeepSeek Harness Desktop documentation is available in the [official repository](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md). Artwork authorship and third-party credits are listed in `NOTICE`; the theme code is distributed under the MIT License, see `LICENSE`.
+
+This is an unofficial, non-commercial fan project. It is not affiliated with, sponsored by, or endorsed by the Evangelion rights holders or DeepSeek.

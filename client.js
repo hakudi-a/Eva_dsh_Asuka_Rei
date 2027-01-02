@@ -184,7 +184,8 @@ window.__ModuleLoader__.load({
       Object.entries(asuka).map(([name, dark]) => [name, { light: rei[name], dark }]),
     )
 
-    // DSH 0.4 uses CSS modules. Scope decoration to the main conversation.
+    // DSH uses CSS modules. Scope artwork to conversations with a composer.
+    const opening = 'body div:is([data-phase="blank"], [data-phase="hero"])[class$="_root"]:has([data-composer-seat])'
     const styles = `
       body div[data-phase][class$="_root"]:has([data-composer-seat]) {
         --dsh-eva-art-wash: color-mix(
@@ -198,35 +199,82 @@ window.__ModuleLoader__.load({
         background-repeat: no-repeat;
       }
 
-      body div:is([data-phase="blank"], [data-phase="hero"])[class$="_root"]:has([data-composer-seat]) {
+      ${opening} {
         --dsh-eva-figure-space: min(24%, 244px);
         --dsh-eva-art-wash: color-mix(
-          in srgb, var(--dsw-alias-bg-base) var(--dsh-eva-figure-cover), transparent
+          in srgb, transparent var(--dsh-eva-opening-art-opacity), var(--dsw-alias-bg-base)
         );
         background-image:
           linear-gradient(var(--dsh-eva-art-wash), var(--dsh-eva-art-wash)),
           var(--dsh-eva-figure);
         background-position: center, left bottom;
         background-size: 100% 100%, auto min(85%, 760px, 56vw);
+        isolation: isolate;
       }
 
-      body div:is([data-phase="blank"], [data-phase="hero"])[class$="_root"] [class$="_composerHero"] {
+      ${opening}::before,
+      ${opening}::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      ${opening}::before {
+        inset: 2% 0 0 auto;
+        width: calc(var(--dsh-eva-blueprint-width) + 2%);
+        --dsh-eva-grid-minor: color-mix(in srgb, var(--dsw-alias-button-primary-fill) 25%, transparent);
+        --dsh-eva-grid-major: color-mix(in srgb, var(--dsw-alias-button-primary-fill) 30%, transparent);
+        background:
+          repeating-linear-gradient(90deg, transparent 0 11px, var(--dsh-eva-grid-minor) 11px 12px),
+          repeating-linear-gradient(0deg, transparent 0 11px, var(--dsh-eva-grid-minor) 11px 12px),
+          repeating-linear-gradient(90deg, transparent 0 47px, var(--dsh-eva-grid-major) 47px 48px),
+          repeating-linear-gradient(0deg, transparent 0 47px, var(--dsh-eva-grid-major) 47px 48px),
+          linear-gradient(90deg, var(--dsw-alias-bg-base), var(--dsh-eva-blueprint-panel));
+        mask-image: radial-gradient(ellipse 72% 79% at 68% 48%, #000 46%, #0009 71%, transparent 100%);
+      }
+
+      ${opening}::after {
+        inset: 5% 1.3% 0 auto;
+        width: var(--dsh-eva-blueprint-width);
+        background: var(--dsh-eva-blueprint) right bottom / contain no-repeat;
+        opacity: var(--dsh-eva-opening-art-opacity);
+      }
+
+      ${opening} [class$="_composerHero"] {
         margin-inline-start: var(--dsh-eva-figure-space, 0px);
         max-inline-size: calc(100% - var(--dsh-eva-figure-space, 0px) - 16px);
       }
 
+      ${opening} [data-composer-card] {
+        --dsh-eva-card-accent: linear-gradient(
+          var(--dsh-eva-new-session-border), var(--dsh-eva-new-session-border)
+        );
+        background-image: var(--dsh-eva-card-accent), var(--dsh-eva-card-accent);
+        background-position: left 12px top, right 12px bottom;
+        background-size: 34px 2px;
+        background-repeat: no-repeat;
+      }
+
       body:not([data-ds-dark-theme]) {
         --dsh-eva-portrait: url("/plugins/dsh-theme-asuka/assets/rei-linework-78183ab7.png");
-        --dsh-eva-figure: url("/plugins/dsh-theme-asuka/assets/rei-full-figure-61e2890d.png");
+        --dsh-eva-figure: url("/plugins/dsh-theme-asuka/assets/rei-full-figure-01ea09a0.svg");
+        --dsh-eva-blueprint: url("/plugins/dsh-theme-asuka/assets/eva-00-blueprint-bc64e8a1.svg");
+        --dsh-eva-blueprint-panel: #DDE9F7;
+        /* The wider EVA-00 sheet needs more room to reach the same height as EVA-02. */
+        --dsh-eva-blueprint-width: 67.35%;
         --dsh-eva-portrait-cover: 89%;
-        --dsh-eva-figure-cover: 72%;
+        --dsh-eva-opening-art-opacity: 75%;
       }
 
       body[data-ds-dark-theme] {
         --dsh-eva-portrait: url("/plugins/dsh-theme-asuka/assets/asuka-linework-a4b42298.png");
-        --dsh-eva-figure: url("/plugins/dsh-theme-asuka/assets/asuka-full-figure-c68af75b.png");
+        --dsh-eva-figure: url("/plugins/dsh-theme-asuka/assets/asuka-full-figure-6ff4c805.svg");
+        --dsh-eva-blueprint: url("/plugins/dsh-theme-asuka/assets/eva-02-blueprint-170e3f74.svg");
+        --dsh-eva-blueprint-panel: #39282F;
+        --dsh-eva-blueprint-width: 60%;
         --dsh-eva-portrait-cover: 64%;
-        --dsh-eva-figure-cover: 22%;
+        --dsh-eva-opening-art-opacity: 72%;
       }
 
       body button[class$="_newSession"][type="button"][aria-label] {

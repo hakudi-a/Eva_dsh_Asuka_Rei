@@ -19,15 +19,19 @@ repository transfers or licenses those rights.
 Image assets
 ------------
 
-The four PNG illustrations in `assets/` were generated for this project with
+The four pilot illustrations in `assets/` were generated for this project with
 an image-generation model (ImageGen) and are distributed here as part of this
 fan work. If you redistribute this package or a derivative of it, keep this
 NOTICE file and do not present the artwork as official material.
 
+The EVA-00 and EVA-02 blueprint layers adapt source sheets by ALHMAZ-ART
+provided by the user. The original artwork remains credited to ALHMAZ-ART
+and is outside the scope of the MIT license below.
+
 Code
 ----
 
-Everything else (`index.js`, `client.js`, `cordis.patch.yml`, locale files,
+The theme code (`index.js`, `client.js`, `cordis.patch.yml`, locale files,
 icon and documentation) is licensed under the MIT License; see LICENSE.
 
 No warranty

@@ -1,36 +1,16 @@
 # Art briefs
 
-Provenance for the four PNG illustrations in `assets/`. Each image was produced
+Provenance for the four pilot illustrations in `assets/`. Each image was produced
 with an image-generation model from the brief below; the images, not the text,
 are what the theme ships.
 
-## `assets/asuka-full-figure.png`
+## `assets/asuka-full-figure.svg`
 
-> Create a new full-length transparent PNG contour drawing of Asuka Shikinami
-> Langley from Rebuild of Evangelion for the left edge of a graphite desktop app.
-> Input image 1 is the user's exact body-pose reference only. Horizontally mirror
-> that pose so the supporting wall would be at IMAGE LEFT. Carefully reproduce its
-> distinctive leaning silhouette: upper back and far shoulder reclined left as if
-> in contact with an invisible vertical wall; three-quarter side view with the
-> torso and knees opening into IMAGE RIGHT; arms folded low across the waist with
-> one hand tucked under the other arm; one weight-bearing leg extending almost
-> straight to the floor, and the other knee distinctly bent outward toward IMAGE
-> RIGHT, with its lower leg angling back toward IMAGE LEFT, raised boot resting
-> against the imaginary wall. This bent knee and slope of the two lower legs are
-> critical. Extend the reference's cropped pose to show all of both boots and the
-> top of the hair. Keep the recognizable angled bangs, long hair, and two A10
-> pilot clips. Dress her in her canonical Rebuild EVA-02 high-collared, fully
-> covering pilot plugsuit with armored wrist and boot panels and restrained
-> technical seam lines. Turn the head gently out toward the viewer, maintaining
-> the side-on attitude of the reference, with eyes looking toward the viewer.
-> Neutral silver-gray contour strokes only, crisp economical cel-anime line art.
-> Truly transparent space both between every contour line and around the complete
-> figure; no white or colored fills, no shading, no wall line, no floor, no
-> characters or objects besides her, no lettering. Narrow vertical composition,
-> figure close to the left edge but complete, modest padding, grounded foot near
-> the bottom.
+> Create one new full-length monochrome contour drawing of Asuka Shikinami Langley in her canonical full-coverage Evangelion pilot plugsuit. It is a transparent vertical watermark asset for the LEFT edge of a dark app. Image 1 is the pose and costume reference. Put the figure in THE HORIZONTAL MIRROR of the pose in Image 1: in the finished image the body is turned three-quarters side-on with the chest facing IMAGE RIGHT, the face looking back over the near shoulder toward the viewer and a little to IMAGE RIGHT, the visible near arm relaxed down along the front/right side of the silhouette with its gloved hand near the thigh, the long hair flowing mostly behind her toward IMAGE LEFT. Preserve the head tilt, little smile, bangs, two pilot hair clips, long hair and the recognizable plugsuit contour seams. Extend the below-thigh crop of the reference naturally to a complete, neutral upright standing pose, weight on one leg, the other boot slightly forward, grounded, both boots fully visible. Use balanced natural proportions. Frame the complete figure from top of hair to soles with a slim vertical composition, minimal empty margins, no props. Every line drawn only in a uniform soft dusty rose #EB949E, medium-fine crisp line weight, anime ink contour outlines plus a few costume detail seams. Pure transparent alpha negative space both inside and outside the contours, including skin, hair, costume and eyes. Absolutely no solid fill areas, color blocks, gray shading, glow, paper, scenery, added text, or outlines of a frame. The only nontransparent pixels are the dusty rose contour strokes and their antialiased edges.
 
-## `assets/rei-full-figure.png`
+The SVG applies the New Session button's #B42943 ink color to the generated alpha.
+
+## `assets/rei-full-figure.svg`
 
 > New full-body transparent monochrome contour illustration of Rei Ayanami from
 > Neon Genesis Evangelion for the left edge of a light desktop chat interface.
@@ -49,6 +29,8 @@ are what the theme ships.
 > including the inside of the face, suit and hair. No area fills, no colors, no
 > shading, no background, frame, lettering, or logos. Vertical narrow composition
 > with modest padding.
+
+The SVG applies the New Session button's #3A6390 ink color to the generated alpha.
 
 ## `assets/asuka-linework.png`
 
